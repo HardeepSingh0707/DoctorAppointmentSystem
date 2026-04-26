@@ -7,13 +7,16 @@ const Contact = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-sea-green-50to-sea-green-100 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
-        <div className="bg-green-400 rounded-2xl shadow-xl overflow-hidden">
+    <div className="relative min-h-screen py-20 px-4 sm:px-6 lg:px-8 flex items-center justify-center bg-cover bg-center bg-fixed" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2053&q=80')" }}>
+      {/* Premium Glassmorphism Overlay */}
+      <div className="absolute inset-0 bg-white/70 backdrop-blur-md"></div>
+      
+      <div className="relative z-10 w-full max-w-5xl mx-auto">
+        <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
           {/* Header */}
-          <div className="bg-sea-green-600 px-6 py-8 text-center sm:px-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-white">Contact Us</h2>
-            <p className="mt-2 text-sea-green-100 max-w-2xl mx-auto">
+          <div className="bg-gray-100 px-6 py-8 text-center sm:px-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800">Contact Us</h2>
+            <p className="mt-2 text-gray-600 max-w-2xl mx-auto">
               We'd love to hear from you. Send us a message and we'll respond as soon as possible.
             </p>
           </div>
@@ -136,7 +139,7 @@ const Contact = () => {
                 </div>
 
                 {/* Office Hours (Optional - add if you want) */}
-                <div className="border-t border-sea-green-200 pt-4 mt-4">
+                <div className="border-t border-gray-200 pt-4 mt-4">
                   <p className="text-sm text-gray-500 mb-1">Office Hours</p>
                   <p className="text-gray-700">Mon - Fri: 9:00 AM - 6:00 PM</p>
                   <p className="text-gray-700">Sat: 10:00 AM - 4:00 PM</p>

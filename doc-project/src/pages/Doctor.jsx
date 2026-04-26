@@ -1,127 +1,17 @@
+import { staffMembers } from '../data/staff';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const DoctorList = ({ department = "All" }) => {
   const [filter, setFilter] = useState('all'); // 'all', 'doctors', 'nurses'
+  const [selectedDepartment, setSelectedDepartment] = useState(department);
   
-  const staffMembers = [
-    // Doctors (6)
-    {
-      id: 1,
-      name: 'Dr. Sarah Johnson',
-      role: 'Cardiologist',
-      department: 'Cardiology',
-      type: 'doctor',
-      image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-      experience: '15+ years',
-      patients: '5000+',
-      education: 'Harvard Medical School',
-      availability: 'Mon-Fri, 9AM-5PM'
-    },
-    {
-      id: 2,
-      name: 'Dr. Michael Chen',
-      role: 'Neurologist',
-      department: 'Neurology',
-      type: 'doctor',
-      image: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-      experience: '12+ years',
-      patients: '3500+',
-      education: 'Johns Hopkins University',
-      availability: 'Mon-Wed, Fri, 10AM-6PM'
-    },
-    {
-      id: 3,
-      name: 'Dr. Emily Rodriguez',
-      role: 'Orthopedic Surgeon',
-      department: 'Orthopedics',
-      type: 'doctor',
-      image: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-      experience: '10+ years',
-      patients: '2800+',
-      education: 'Stanford University',
-      availability: 'Tue-Sat, 8AM-4PM'
-    },
-    {
-      id: 4,
-      name: 'Dr. James Wilson',
-      role: 'Dermatologist',
-      department: 'Dermatology',
-      type: 'doctor',
-      image: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-      experience: '8+ years',
-      patients: '2200+',
-      education: 'Yale School of Medicine',
-      availability: 'Mon-Thu, 9AM-5PM'
-    },
-    {
-      id: 5,
-      name: 'Dr. Lisa Thompson',
-      role: 'Pediatrician',
-      department: 'Pediatrics',
-      type: 'doctor',
-      image: 'https://images.unsplash.com/photo-1527613426441-4da17471b66d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-      experience: '14+ years',
-      patients: '4200+',
-      education: 'Columbia University',
-      availability: 'Mon-Fri, 8AM-4PM'
-    },
-    {
-      id: 6,
-      name: 'Dr. Robert Kumar',
-      role: 'Emergency Medicine',
-      department: 'Emergency Care',
-      type: 'doctor',
-      image: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-      experience: '9+ years',
-      patients: '3000+',
-      education: 'UCLA Medical Center',
-      availability: 'Rotating shifts, 24/7'
-    },
-    
-    // Nurses (3)
-    {
-      id: 7,
-      name: 'Nurse Jennifer Adams',
-      role: 'Head Nurse',
-      department: 'Cardiology',
-      type: 'nurse',
-      image: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-      experience: '12+ years',
-      patients: '6000+',
-      education: 'Johns Hopkins School of Nursing',
-      availability: 'Mon-Fri, 7AM-3PM'
-    },
-    {
-      id: 8,
-      name: 'Nurse David Martinez',
-      role: 'ER Nurse',
-      department: 'Emergency Care',
-      type: 'nurse',
-      image: 'https://images.unsplash.com/photo-1622901975131-2269b673bacb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-      experience: '8+ years',
-      patients: '4500+',
-      education: 'NYU Rory Meyers College of Nursing',
-      availability: 'Night shifts, 7PM-7AM'
-    },
-    {
-      id: 9,
-      name: 'Nurse Sarah Williams',
-      role: 'Pediatric Nurse',
-      department: 'Pediatrics',
-      type: 'nurse',
-      image: 'https://images.unsplash.com/photo-1611672585731-fa10603fb9e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-      experience: '6+ years',
-      patients: '3200+',
-      education: 'Duke University School of Nursing',
-      availability: 'Tue-Sat, 8AM-4PM'
-    }
-  ];
+  const departmentsList = ['All', ...new Set(staffMembers.map(staff => staff.department))];
 
-  // Filter staff based on selected filter and department prop
+  // Filter staff based on selected filter and department
   const filteredStaff = staffMembers.filter(staff => {
     if (filter !== 'all' && staff.type !== filter) return false;
-    if (department !== 'All' && staff.department !== department) return false;
+    if (selectedDepartment !== 'All' && staff.department !== selectedDepartment) return false;
     return true;
   });
 
@@ -180,6 +70,23 @@ const DoctorList = ({ department = "All" }) => {
             </button>
           </div>
         </div>
+      </div>
+      
+      {/* Department Filter */}
+      <div className="flex flex-wrap gap-2 py-2 my-2">
+        {departmentsList.map((dept) => (
+          <button
+            key={dept}
+            onClick={() => setSelectedDepartment(dept)}
+            className={`px-4 py-2 rounded-full whitespace-nowrap text-xs font-bold transition-all ${
+              selectedDepartment === dept
+                ? 'bg-green-600 text-white shadow-md'
+                : 'bg-white text-gray-500 border border-gray-200 hover:border-green-500 hover:text-green-600'
+            }`}
+          >
+            {dept}
+          </button>
+        ))}
       </div>
 
       {/* Staff Grid */}
@@ -248,7 +155,7 @@ const DoctorList = ({ department = "All" }) => {
                 {/* Action Buttons */}
                 <div className="flex space-x-2">
                   <Link
-                    to={`/appointment?doctor=${staff.id}`}
+                    to={`/book-appointment?doctor=${encodeURIComponent(staff.name)}&department=${encodeURIComponent(staff.department)}`}
                     className="flex-1 bg-sea-green-600 text-white text-center py-2 rounded-lg text-sm font-medium hover:bg-sea-green-700 transition-colors duration-200"
                   >
                     Book Appointment

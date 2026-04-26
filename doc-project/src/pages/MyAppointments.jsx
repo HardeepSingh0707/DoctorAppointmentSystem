@@ -1,31 +1,86 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import apiClient from '../axios/axios';
 
 const STORAGE_KEY = 'medicare_appointments';
 
 const MyAppointments = () => {
   const navigate = useNavigate();
-  const [appointments, setAppointments] = useState(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return stored ? JSON.parse(stored) : [];
-  });
+  const [appointments, setAppointments] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const removeAppointment = (id) => {
-    const updated = appointments.filter((appt) => appt.id !== id);
+  // Fetch appointments from API (MongoDB) on mount
+  useEffect(() => {
+    const fetchAppointments = async () => {
+      try {
+        const res = await apiClient.get("/appointments");
+        if (res.data && res.data.length > 0) {
+          // Use data from MongoDB
+          const formatted = res.data.map(appt => ({ ...appt, id: appt._id }));
+          setAppointments(formatted);
+          // Also sync to localStorage
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(formatted));
+        } else {
+          // Fallback to localStorage
+          const stored = localStorage.getItem(STORAGE_KEY);
+          setAppointments(stored ? JSON.parse(stored) : []);
+        }
+      } catch (error) {
+        console.error("Failed to fetch from API, using localStorage:", error);
+        const stored = localStorage.getItem(STORAGE_KEY);
+        setAppointments(stored ? JSON.parse(stored) : []);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchAppointments();
+  }, []);
+     
+  const removeAppointment = async (id) => {
+    try {
+      // Try deleting from MongoDB
+      await apiClient.delete(`/appointments/${id}`);
+    } catch (error) {
+      console.error("Failed to delete from API:", error);
+    }
+    // Always remove from local state and localStorage
+    const updated = appointments.filter((appt) => appt.id !== id && appt._id !== id);
     setAppointments(updated);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
   };
 
-  const clearAll = () => {
+  const clearAll = async () => {
     if (window.confirm('Are you sure you want to clear all appointments?')) {
+      // Delete each appointment from MongoDB
+      for (const appt of appointments) {
+        try {
+          await apiClient.delete(`/appointments/${appt._id || appt.id}`);
+        } catch (error) {
+          console.error("Failed to delete appointment:", error);
+        }
+      }
       setAppointments([]);
       localStorage.removeItem(STORAGE_KEY);
     }
   };
 
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-green-600 border-opacity-50 mx-auto mb-4"></div>
+          <p className="text-gray-600 text-lg font-medium">Loading appointments...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-green-200 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
+    <div className="relative min-h-screen py-12 px-4 sm:px-6 lg:px-8 bg-cover bg-center bg-fixed" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1551076805-e1869033e561?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')" }}>
+      {/* Premium Glassmorphism Overlay */}
+      <div className="absolute inset-0 bg-teal-50/80 backdrop-blur-sm z-0"></div>
+
+      <div className="relative z-10 max-w-7xl mx-auto">
         {/* Header Section */}
         <div className="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800">

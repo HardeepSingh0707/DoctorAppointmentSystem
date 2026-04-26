@@ -1,133 +1,143 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { departmentsData } from '../data/departments';
 
 const Home = () => {
-  const departments = [
-    {
-      name: 'Cardiology',
-      description: 'Heart care specialists',
-      image: 'https://eozxehncj7g.exactdn.com/wp-content/uploads/2025/04/Cardiology-Banner.jpg',
-      link: '/cardiology'
-    },
-    {
-      name: 'Neurology',
-      description: 'Brain and nervous system',
-      image: 'https://vishwarajhospital.com/wp-content/uploads/2023/07/17_Neurology.jpg',
-      link: '/neurology'
-    },
-    {
-      name: 'Orthopedics',
-      description: 'Bone and joint care',
-      image: 'https://www.shutterstock.com/image-vector/strong-healthy-bones-medical-symbol-260nw-2468556733.jpg',
-      link: '/orthopedics'
-    },
-    {
-      name: 'Dermatology',
-      description: 'Skin care specialists',
-      image: 'https://plymouthmeetingdermatology.com/wp-content/uploads/2022/01/plym_What-is-Cosmetic-Dermatology.jpg',
-      link: '/dermatology'
-    },
-    {
-      name: 'Pediatrics',
-      description: 'Child healthcare',
-      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9t-riqnPsYJAJT8UkXyl244vT7MJ2WN0vEQ&s',
-      link: '/pediatrics'
-    },
-    {
-      name: 'Emergency Care',
-      description: '24/7 emergency services',
-      image: 'https://www.manipalhospitals.com/uploads/blog/best-ambulatory-emergency-care-hospital-in-pune.webp',
-      link: '/emergency'
-    }
-  ];
+  const departments = departmentsData;
 
   return (
-    <div className="bg-gray-100">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-green-600 to-blue-800 text-white py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Welcome to MediCare</h1>
-          <p className="text-xl mb-8 max-w-2xl mx-auto">
-            Your health is our priority. Book appointments with top doctors.
-          </p>
-          <Link 
-            to="/book-appointment" 
-            className="inline-block bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200 shadow-lg"
-          >
-            Book Appointment
-          </Link>
+    <div className="bg-gray-50">
+      {/* HERO SECTION */}
+      <section className="relative h-[650px] flex items-center justify-center overflow-hidden">
+        {/* Background Image with Hover Zoom */}
+        <div 
+          className="absolute inset-0 w-full h-full bg-cover bg-center"
+          style={{ 
+            backgroundImage: 'url(https://png.pngtree.com/thumb_back/fw800/background/20220629/pngtree-concept-of-healthcare-and-medicine-in-a-hospital-the-doctors-medical-team-photo-photo-image_32175300.jpg)',
+            transition: 'transform 3s ease-in-out'
+          }}
+          onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
+          onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+        />
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/45 z-10"></div>
+
+        {/* Hero Content with Animations */}
+        <div className="container mx-auto px-4 text-center relative z-20 text-white">
+          <h1 className="text-6xl md:text-7xl font-bold mb-6 drop-shadow-lg animate-slideDown">Welcome to DocBook</h1>
+          <p className="text-2xl mb-12 max-w-2xl mx-auto drop-shadow-md animate-slideUp">Your health is our priority. Professional healthcare at your fingertips.</p>
+          
+          {/* CTA Buttons removed as requested */}
         </div>
       </section>
 
-      {/* Departments Section */}
-      <section className="py-16 container mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center mb-12">Our Departments</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* DEPARTMENTS SECTION */}
+      <section className="py-20 container mx-auto px-4">
+        <h2 className="text-4xl font-bold text-center mb-4 text-gray-900">Our Departments</h2>
+        <p className="text-center text-gray-600 mb-16 max-w-2xl mx-auto">Specialized medical services for your every need</p>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {departments.map((dept, index) => (
-            <Link 
-              key={index} 
-              to={dept.link} 
-              className="group block"
+            <div 
+              key={index}
+              className="group bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 cursor-pointer"
             >
-              <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              {/* Image with Hover Zoom */}
+              <div className="relative h-48 overflow-hidden">
                 <img 
                   src={dept.image} 
                   alt={dept.name} 
-                  className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="w-full h-full object-cover group-hover:scale-125 transition-transform duration-500"
                 />
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold mb-2">{dept.name}</h3>
-                  <p className="text-gray-600 mb-4">{dept.description}</p>
-                  <span className="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium group-hover:bg-blue-700 transition-colors duration-200">
-                    Learn More
-                  </span>
-                </div>
+                {/* Gradient Overlay on Hover */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </div>
-            </Link>
+              
+              {/* Card Content */}
+              <div className="p-6">
+                <h3 className="text-xl font-bold mb-2 text-gray-900 group-hover:text-emerald-600 transition-colors">{dept.name}</h3>
+                <p className="text-gray-600 mb-4">{dept.description}</p>
+                <Link
+                  to={`/department/${encodeURIComponent(dept.name)}`}
+                  className="w-full inline-block text-center bg-gradient-to-r from-blue-500 to-emerald-500 text-white py-2 rounded-lg font-semibold opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300"
+                >
+                  Learn More
+                </Link>
+              </div>
+            </div>
           ))}
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="bg-white py-16">
+      {/* FEATURES SECTION */}
+      <section className="py-20 bg-gradient-to-r from-blue-50 to-emerald-50">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12">Why Choose MediCare?</h2>
+          <h2 className="text-4xl font-bold text-center mb-16 text-gray-900">Why Choose DocBook?</h2>
+          
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Feature 1 */}
-            <div className="text-center p-6 rounded-lg hover:shadow-md transition-shadow duration-300">
-              <div className="text-blue-600 mb-4">
-                <i className="fa-solid fa-user-md fa-3x"></i>
+            {[
+              { icon: '👨‍⚕️', title: 'Expert Doctors', desc: 'Highly qualified and experienced medical professionals' },
+              { icon: '⏰', title: '24/7 Service', desc: 'Emergency and appointment services round the clock' },
+              { icon: '❤️', title: 'Quality Care', desc: 'Patient-centered care with advanced technology' }
+            ].map((feature, idx) => (
+              <div 
+                key={idx}
+                className="p-8 bg-white rounded-xl shadow-md text-center hover:shadow-2xl hover:-translate-y-3 transition-all duration-300 group"
+              >
+                <div className="text-6xl mb-4 group-hover:scale-125 transition-transform duration-300">{feature.icon}</div>
+                <h3 className="text-xl font-bold mb-3 text-gray-900">{feature.title}</h3>
+                <p className="text-gray-600 group-hover:text-gray-900 transition-colors">{feature.desc}</p>
               </div>
-              <h4 className="text-xl font-semibold mb-2">Expert Doctors</h4>
-              <p className="text-gray-600">
-                Highly qualified and experienced medical professionals
-              </p>
-            </div>
-
-            {/* Feature 2 */}
-            <div className="text-center p-6 rounded-lg hover:shadow-md transition-shadow duration-300">
-              <div className="text-blue-600 mb-4">
-                <i className="fa-solid fa-clock fa-3x"></i>
-              </div>
-              <h4 className="text-xl font-semibold mb-2">24/7 Service</h4>
-              <p className="text-gray-600">
-                Round the clock emergency and appointment services
-              </p>
-            </div>
-
-            {/* Feature 3 */}
-            <div className="text-center p-6 rounded-lg hover:shadow-md transition-shadow duration-300">
-              <div className="text-blue-600 mb-4">
-                <i className="fa-solid fa-heart fa-3x"></i>
-              </div>
-              <h4 className="text-xl font-semibold mb-2">Quality Care</h4>
-              <p className="text-gray-600">
-                Patient-centered care with advanced medical technology
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
+
+      {/* CALL TO ACTION SECTION */}
+      <section className="py-20 bg-gradient-to-r from-emerald-600 to-blue-600 text-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-4xl font-bold mb-6">Ready to Schedule an Appointment?</h2>
+          <p className="text-xl mb-8 max-w-2xl mx-auto">Join thousands of satisfied patients who trust DocBook for their healthcare needs</p>
+          
+          {/* CTA Buttons removed as requested */}
+        </div>
+      </section>
+
+
+
+      {/* ANIMATIONS STYLES */}
+      <style>{`
+        @keyframes slideDown {
+          from { 
+            opacity: 0; 
+            transform: translateY(-30px); 
+          }
+          to { 
+            opacity: 1; 
+            transform: translateY(0); 
+          }
+        }
+        
+        @keyframes slideUp {
+          from { 
+            opacity: 0; 
+            transform: translateY(30px); 
+          }
+          to { 
+            opacity: 1; 
+            transform: translateY(0); 
+          }
+        }
+        
+        .animate-slideDown {
+          animation: slideDown 0.8s ease-out forwards;
+        }
+        
+        .animate-slideUp {
+          animation: slideUp 0.8s ease-out 0.2s forwards;
+          opacity: 0;
+        }
+      `}</style>
     </div>
   );
 };

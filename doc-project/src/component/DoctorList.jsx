@@ -65,7 +65,7 @@ const DoctorList = ({ department }) => {
               <p>Specialty: {person.specialty}</p>
               <p>Experience: {person.experience}</p>
               <p>Rating: {person.rating} ⭐</p>
-              <Link to="/appointment" className="btn btn-primary">Book Appointment</Link>
+              <Link to="/book-appointment" className="btn btn-primary">Book Appointment</Link>
             </div>
           ))}
         </div>

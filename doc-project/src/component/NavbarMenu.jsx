@@ -1,22 +1,46 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {motion} from "motion/react";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdown, setDropdown] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const checkAuth = () => {
+      setIsLoggedIn(localStorage.getItem("userLoggedIn") === "true");
+    };
+    checkAuth();
+    window.addEventListener("authChange", checkAuth);
+    window.addEventListener("storage", checkAuth);
+    return () => {
+      window.removeEventListener("authChange", checkAuth);
+      window.removeEventListener("storage", checkAuth);
+    };
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("userLoggedIn");
+    localStorage.removeItem("userEmail");
+    setIsLoggedIn(false);
+    navigate("/login");
+  };
 
   return (
-    <nav className="bg-green-600 shadow-md sticky top-0 z-50">
+    
+    <nav className="bg-white-600 shadow-md sticky top-0 z-50">
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center h-16">
-          {/* Logo Section */}
-          <div className="flex items-center space-x-2">
+          {/* Logo */}
+          <div className="flex items-center gap-2">
             <img 
               src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
-              alt="MediCare Logo" 
+              alt="DocBook Logo" 
               className="h-10 w-10 rounded-full object-cover"
             />
-            <span className="text-xl font-semibold text-sea-green-600">MediCare</span>
+            <span className="text-xl font-semibold text-sea-green-600">DocBook</span>
           </div>
 
           {/* Mobile Menu Icon */}
@@ -45,7 +69,7 @@ function Navbar() {
             <li>
               <Link 
                 to="/" 
-                className="block py-2 px-3 text-gray-700 hover:text-sea-green-600 hover:bg-gray-50 md:hover:bg-transparent rounded transition-colors duration-200"
+                className="block py-2 px-3 text-black-700 hover:text-sea-green-600 hover:bg-gray-50 md:hover:bg-transparent rounded transition-colors duration-200"
                 onClick={() => setMenuOpen(false)}
               >
                 Home
@@ -53,20 +77,20 @@ function Navbar() {
             </li>
 
             {/* Departments Dropdown */}
-            <li 
+            {/* <li 
               className="relative"
               onMouseEnter={() => setDropdown(true)}
               onMouseLeave={() => setDropdown(false)}
             >
               <Link 
                 to="#" 
-                className="block py-2 px-3 text-gray-700 hover:text-sea-green-600 hover:bg-gray-50 md:hover:bg-transparent rounded transition-colors duration-200"
+                className="block py-2 px-3 text-black-700 hover:text-sea-green-600 hover:bg-gray-50 md:hover:bg-transparent rounded transition-colors duration-200"
               >
                 Departments ▾
               </Link>
 
               {/* Dropdown Menu */}
-              {dropdown && (
+               {/* {dropdown && (
                 <ul className="
                   absolute left-0 mt-1 
                   bg-white shadow-lg rounded-lg 
@@ -77,7 +101,7 @@ function Navbar() {
                   <li>
                     <Link 
                       to="/cardiology" 
-                      className="block px-4 py-2 text-gray-700 hover:text-sea-green-600 hover:bg-gray-50 transition-colors duration-200"
+                      className="block px-4 py-2 text-black-700 hover:text-sea-green-600 hover:bg-gray-50 transition-colors duration-200"
                       onClick={() => setMenuOpen(false)}
                     >
                       Cardiology
@@ -86,7 +110,7 @@ function Navbar() {
                   <li>
                     <Link 
                       to="/neurology" 
-                      className="block px-4 py-2 text-gray-700 hover:text-sea-green-600 hover:bg-gray-50 transition-colors duration-200"
+                      className="block px-4 py-2 text-black-700 hover:text-sea-green-600 hover:bg-gray-50 transition-colors duration-200"
                       onClick={() => setMenuOpen(false)}
                     >
                       Neurology
@@ -95,7 +119,7 @@ function Navbar() {
                   <li>
                     <Link 
                       to="/orthopedics" 
-                      className="block px-4 py-2 text-gray-700 hover:text-sea-green-600 hover:bg-gray-50 transition-colors duration-200"
+                      className="block px-4 py-2 text-black-700 hover:text-sea-green-600 hover:bg-gray-50 transition-colors duration-200"
                       onClick={() => setMenuOpen(false)}
                     >
                       Orthopedics
@@ -104,7 +128,7 @@ function Navbar() {
                   <li>
                     <Link 
                       to="/dermatology" 
-                      className="block px-4 py-2 text-gray-700 hover:text-sea-green-600 hover:bg-gray-50 transition-colors duration-200"
+                      className="block px-4 py-2 text-black-700 hover:text-sea-green-600 hover:bg-gray-50 transition-colors duration-200"
                       onClick={() => setMenuOpen(false)}
                     >
                       Dermatology
@@ -113,7 +137,7 @@ function Navbar() {
                   <li>
                     <Link 
                       to="/pediatrics" 
-                      className="block px-4 py-2 text-gray-700 hover:text-sea-green-600 hover:bg-gray-50 transition-colors duration-200"
+                      className="block px-4 py-2 text-black-700 hover:text-sea-green-600 hover:bg-gray-50 transition-colors duration-200"
                       onClick={() => setMenuOpen(false)}
                     >
                       Pediatrics
@@ -121,12 +145,12 @@ function Navbar() {
                   </li>
                 </ul>
               )}
-            </li>
+            </li> */} 
 
             <li>
               <Link 
                 to="/doctors" 
-                className="block py-2 px-3 text-gray-700 hover:text-sea-green-600 hover:bg-gray-50 md:hover:bg-transparent rounded transition-colors duration-200"
+                className="block py-2 px-3 text-black-700 hover:text-sea-green-600 hover:bg-gray-50 md:hover:bg-transparent rounded transition-colors duration-200"
                 onClick={() => setMenuOpen(false)}
               >
                 Doctors
@@ -136,7 +160,7 @@ function Navbar() {
             <li>
               <Link 
                 to="/about" 
-                className="block py-2 px-3 text-gray-700 hover:text-sea-green-600 hover:bg-gray-50 md:hover:bg-transparent rounded transition-colors duration-200"
+                className="block py-2 px-3 text-black-700 hover:text-sea-green-600 hover:bg-gray-50 md:hover:bg-transparent rounded transition-colors duration-200"
                 onClick={() => setMenuOpen(false)}
               >
                 About
@@ -146,7 +170,7 @@ function Navbar() {
             <li>
               <Link 
                 to="/contact" 
-                className="block py-2 px-3 text-gray-700 hover:text-sea-green-600 hover:bg-gray-50 md:hover:bg-transparent rounded transition-colors duration-200"
+                className="block py-2 px-3 text-black-700 hover:text-sea-green-600 hover:bg-gray-50 md:hover:bg-transparent rounded transition-colors duration-200"
                 onClick={() => setMenuOpen(false)}
               >
                 Contact
@@ -156,7 +180,7 @@ function Navbar() {
             <li>
               <Link 
                 to="/my-appointments" 
-                className="block py-2 px-3 text-gray-700 hover:text-sea-green-600 hover:bg-gray-50 md:hover:bg-transparent rounded transition-colors duration-200"
+                className="block py-2 px-3 text-black-700 hover:text-sea-green-600 hover:bg-gray-50 md:hover:bg-transparent rounded transition-colors duration-200"
                 onClick={() => setMenuOpen(false)}
               >
                 My Appointments
@@ -164,25 +188,45 @@ function Navbar() {
             </li>
 
             {/* Auth Buttons */}
-            <li className="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-2 mt-2 md:mt-0 pt-2 md:pt-0 border-t md:border-t-0 border-gray-200">
-              <Link 
-                to="/login" 
-                className="flex items-center justify-center space-x-1 px-4 py-2 text-sm font-medium text-sea-green-600 border border-sea-green-600 rounded-lg hover:bg-sea-green-50 transition-colors duration-200"
-                onClick={() => setMenuOpen(false)}
-              >
-                <i className="fa-solid fa-user"></i>
-                <span>Login</span>
-              </Link>
-
-              <Link 
-                to="/register" 
-                className="flex items-center justify-center space-x-1 px-4 py-2 text-sm font-medium text-white bg-sea-green-600 rounded-lg hover:bg-sea-green-700 transition-colors duration-200"
-                onClick={() => setMenuOpen(false)}
-              >
-                <i className="fa-solid fa-user-plus"></i>
-                <span>Register</span>
-              </Link>
-            </li>
+            {isLoggedIn ? (
+              <li className="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-2 mt-2 md:mt-0 pt-2 md:pt-0 border-t md:border-t-0 border-gray-200">
+                <Link 
+                  to="/profile" 
+                  className="flex items-center justify-center space-x-1 px-4 py-2 text-sm font-medium text-sea-green-600 border border-sea-green-600 rounded-lg hover:bg-sea-green-50 transition-colors duration-200"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <i className="fa-solid fa-user"></i>
+                  <span>My Profile</span>
+                </Link>
+                <button 
+                  onClick={() => { handleLogout(); setMenuOpen(false); }}
+                  className="flex items-center justify-center space-x-1 px-4 py-2 text-sm font-medium text-black bg-sea-green-600 rounded-lg hover:bg-sea-green-700 transition-colors duration-200"
+                >
+                  <i className="fa-solid fa-sign-out-alt"></i>
+                  <span>Logout</span>
+                </button>
+              </li>
+            ) : (
+              <li className="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-2 mt-2 md:mt-0 pt-2 md:pt-0 border-t md:border-t-0 border-gray-200">
+                <Link 
+                  to="/login" 
+                  className="flex items-center justify-center space-x-1 px-4 py-2 text-sm font-medium text-sea-green-600 border border-sea-green-600 rounded-lg hover:bg-sea-green-50 transition-colors duration-200"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <i className="fa-solid fa-user"></i>
+                  <span>Login</span>
+                </Link>
+                <Link 
+                  to="/register" 
+                  className="flex items-center justify-center space-x-1 px-4 py-2 text-sm font-medium text-black bg-sea-green-600 rounded-lg hover:bg-sea-green-700 transition-colors duration-200"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <i className="fa-solid fa-user-plus"></i>
+                  <span>Register</span>
+                </Link>
+              </li>
+            )}
+            
           </ul>
         </div>
       </div>
